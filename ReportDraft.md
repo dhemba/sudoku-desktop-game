@@ -37,6 +37,11 @@ I decided to transcribe my thought process as well as all the things I tried in 
 
 ![alt text](./ReportImages/image4.png)
 
+- With the fixes above, the project was finally able to run:
+
+![alt text](./ReportImages/firstRun.png)
+
+
 # Overall Maintainability Assessment
 
 - The most recent commit was commit a65fe49, which was over 2 years ago on June 23, 2024:
