@@ -10,6 +10,7 @@ public class PolishAuthorsResourceBundle extends ListResourceBundle {
                 { "university", "Politechnika Łódzka" },
                 { "247026", "Oskar Kacprzak" },
                 { "247027", "Wojciech Kapica" },
+                { "247028", "Rozwidlone przez: Andros Dhemba" },
         };
 
     }
