@@ -66,9 +66,26 @@ Explain, in your own words, what the project does.
 - 1 model layer
 - 1 View/presentation layer
 
-- The architecture seems to be a mix of MVC and layered architecture. With MVC being more dominant. There is 1 main persistence interface that both FileSudokuBoardDao and JdbcSudokuBoardDao implement.
-- The 
-- In my opinion the View/Presentation layer is doing way too mcuch.
+- The architecture seems to be a mix of MVC and layered architecture. With MVC being more dominant. There is 1 main persistence interface that both FileSudokuBoardDao and JdbcSudokuBoardDao implement. These persistence implementations are located in Dao and JdbcDao.
+- The Model layer possesses the classes responsible for the objects of the Sudoku game board, for example SudokuBoard, SudokuBox, SudokuColumn, etc.
+- The View layer contains its own MVC implementation and contains all the UI code, icons, label text, etc. Layout information for the UI is stored in the .fxml in the resources folder with the MainMenuController and GameController classes being effectively what runs the app with MainMenuController being the entrypoint.
+- The View layer does have some logic in it, as it contians an enum responsible for doing some of the logic around difficulties, namely DifficultyEnum.java
+
+
+- There are some areas of high coupling. For example, in GameController on line 66, a new SudokuBoard and BackTrackingSudokuSolver are created, with neither being injected at any point in time:
+
+![coupling text](./ReportImages/coupling.png)
+
+- MainMenuController is doing way too much, and so its cohesion is low. It's responsible for starting the game and listing as well as switching languages and loading games from the filesystem or database and switching difficulties.
+
+# Testing
+
+- There are tests in the repository within each of the root layer folders except for View.
+- All the tests run without failure except for the JdbcDao tests. I noticed that the tests run upon install, and they succeed there, but when run independently I have issues running them.
+- Here is the JdbcDao test failing:
+![Jdbc test fail](./ReportImages/testfail.png)
+- This lowers the maintainability of the codebase as it is another thing that can be labelled as tech debt and a genuine bug with the Jdbc tests.
+- Since I noted earlier that the View folder had DifficultyEnum.java, I figured that needed to be tested so I added a test to check that the enum clears the expected number of fields for difficulties.
 
 # Maintenance Opportunities
 
@@ -82,4 +99,4 @@ Explain, in your own words, what the project does.
 
 ![alt text](./ReportImages/image-1.png)
 
-- Due it having been so long since a new commit, nobody seems to be maintaining this codebase/repo anymore, especially given that it has only one contributor.
+- Due it having been so long since a new commit, nobody seems to be maintaining this codebase/repo anymore, especially given that it has only two contributors.
