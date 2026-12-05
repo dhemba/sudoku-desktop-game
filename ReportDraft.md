@@ -41,6 +41,40 @@ I decided to transcribe my thought process as well as all the things I tried in 
 
 ![alt text](./ReportImages/firstRun.png)
 
+# Explaining the project
+
+Explain, in your own words, what the project does.
+
+    What problem does it solve?
+    What are its major features?
+    How does a user interact with it?
+
+- This is a Java implementation of the popular game Sudoku targeting PCs.
+
+- Its major features are:
+1. Support for English and Polish(I think).
+2. Difficulty levels, ranging from Easy, Medium and Hard.
+3. The ability to save and load ongoing games to the file system or the app's database.
+
+- Players can interact with the game through their keyboard and mouse/trackpad. The mouse is used to select various UI items and select boxes in which te enter numbers into using the keyboard.
+- Here is my proof that I changed a label:
+![Label text](./ReportImages/labelChange.png)
+
+# Architecture Exploration
+
+- 1 persistence layer with two swappable implementations, Dao for writing to the file system, and JdbcDao for writing to an SQL database
+- 1 model layer
+- 1 View/presentation layer
+
+- The architecture seems to be a mix of MVC and layered architecture. With MVC being more dominant. There is 1 main persistence interface that both FileSudokuBoardDao and JdbcSudokuBoardDao implement.
+- The 
+- In my opinion the View/Presentation layer is doing way too mcuch.
+
+# Maintenance Opportunities
+
+- There is no way for the user to delete a game from the database. 
+- It would also be convinient and accessible for users to also be able to delete games saved onto the file system from the app instead of having to do that manually.
+
 
 # Overall Maintainability Assessment
 
