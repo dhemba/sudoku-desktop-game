@@ -1,10 +1,10 @@
 # Project Onboarding and Codebase Assessment
 
-## Repo Link
+## 1. Repo Link
 
 - Here is a link to my fork of the repo: https://github.com/dhemba/sudoku-desktop-game
 
-## System Information
+## 2. System Information
 
 The project was examined and built in the following environment:
 
@@ -13,7 +13,7 @@ The project was examined and built in the following environment:
 - **Java:** Version 25, as reported by the Maven installation
 - **Build tool:** Apache Maven, installed through Fedora's package manager
 
-## Initial Setup
+## 3. Initial Setup
 
 The first step was to follow the setup instructions in the repository's README, which called for running:
 
@@ -35,11 +35,11 @@ After the installation completed, I checked that Maven was available. It reporte
 
 As shown in the screenshot, Maven was running with Java 25.
 
-## Steps Taken to Run the Project
+## 4. Steps Taken to Run the Project
 
 I documented the troubleshooting process, including both the commands I tried and the reasoning behind each step.
 
-### Initial build failure
+### 4.1 Initial build failure
 
 After installing Maven, I tried the other command supplied in the README:
 
@@ -62,7 +62,7 @@ Two resources seemed particularly relevant at this stage:
 1. [Maven's DependencyResolutionException documentation](http://cwiki.apache.org/confluence/display/MAVEN/DependencyResolutionException), which discusses errors that occur when Maven cannot resolve required dependencies or their dependency information.
 2. Maven's `-e` option, which displays the full exception stack trace and can provide more detail about the cause of a failure.
 
-### Investigating the module selection
+### 4.2 Investigating the module selection
 
 I initially had difficulty understanding why Maven could not resolve the project dependencies. The relevant `pom.xml` files were present in their individual project directories, but it appeared that Maven was not processing all of them during the build.
 
@@ -80,7 +80,7 @@ This seemed like a plausible explanation for the unresolved artifacts.
 
 I experimented with the command again and observed Maven processing the `Model` project's POM and installing its dependencies. This suggested that the issue could be related to the way the modules were being selected and built, rather than the POM files being absent.
 
-### Trying to build the modules separately
+### 4.3 Trying to build the modules separately
 
 I next tried running the following command from each project directory, in sequence:
 
@@ -98,7 +98,7 @@ This confirmed that the repository was configured as a multi-module Maven projec
 
 During this process, I also noticed an error from the root-level `mvn javafx:run` attempt indicating that the output folder was empty. I had initially overlooked this additional error.
 
-### Running the Maven installation
+### 4.4 Running the Maven installation
 
 I tried the root-level installation command again:
 
@@ -110,7 +110,7 @@ This time, Maven appeared to make substantially more progress and installed addi
 
 I am not certain why this attempt progressed further than the earlier ones. My working theory was that the previous attempts to process the individual POM files had made some required artifacts available locally, allowing the root-level installation to proceed. This is a possible explanation rather than something I independently verified.
 
-### Resolving the jOOQ version issue
+### 4.5 Resolving the jOOQ version issue
 
 Once the installation progressed further, I encountered another error. jOOQ could not find a symbol associated with version `3_21`.
 
@@ -130,7 +130,7 @@ The installation then completed successfully.
 
 Although changing the jOOQ version was followed by a successful build, I have not independently established whether the version mismatch was the only cause of the previous failure.
 
-### Verifying the application launch
+### 4.6 Verifying the application launch
 
 With the changes above in place, I attempted to run the application again. It successfully built and launched:
 
@@ -138,11 +138,11 @@ With the changes above in place, I attempted to run the application again. It su
 
 This confirmed that I was able to get the application running in my environment.
 
-## Project Overview
+## 5 Project Overview
 
 The project is a Java implementation of the popular Sudoku puzzle game, intended to run on desktop computers.
 
-### Major features
+### 5.1 Major features
 
 The features I identified include:
 
@@ -150,7 +150,7 @@ The features I identified include:
 2. **Difficulty levels:** Users can select Easy, Medium, or Hard difficulty.
 3. **Save and load functionality:** Users can save ongoing games and load them later, with support for both the file system and the application's database.
 
-### User interaction
+### 5.2 User interaction
 
 Players interact with the application using a keyboard and mouse or trackpad. The mouse or trackpad is used to navigate the interface and select cells on the Sudoku board. Players then use the keyboard to enter numbers into the selected cells.
 
@@ -158,9 +158,9 @@ I also verified that I could change a label in the application:
 
 ![Changed label in the application](./ReportImages/labelChange.png)
 
-## Architecture Exploration
+## 6. Architecture Exploration
 
-### High level overview
+### 6.1 High level overview
 
 The codebase appears to be organized into three main layers:
 
@@ -170,7 +170,7 @@ The codebase appears to be organized into three main layers:
 - **Model layer:** Contains the core objects and domain logic associated with the Sudoku game.
 - **View layer:** Contains the presentation code and user interface.
 
-### Layering
+### 6.2 Layering
 
 The architecture appears to be a combination of Model-View-Controller (MVC) and layered architecture, with MVC being more prominent in the presentation layer.
 
@@ -182,7 +182,7 @@ The **View** layer contains its own MVC structure and the application's user int
 
 The View layer also contains some application logic. For example, `DifficultyEnum.java` handles logic associated with the available difficulty levels.
 
-### Coupling
+### 6.3 Coupling
 
 I noticed some areas where dependencies appear to be tightly coupled. For example, in `GameController` around line 66, the code directly creates instances of `SudokuBoard` and `BackTrackingSudokuSolver`. These dependencies do not appear to be injected:
 
@@ -190,13 +190,13 @@ I noticed some areas where dependencies appear to be tightly coupled. For exampl
 
 Creating these objects directly inside the controller makes the dependencies less flexible. It can also make isolated testing more difficult, since the controller is responsible for constructing the objects it relies on.
 
-### Cohesion
+### 6.4 Cohesion
 
 `MainMenuController` appears to have a particularly broad set of responsibilities. It handles starting games, listing and switching languages, loading games from either the file system or database, and changing difficulty settings.
 
 Having so many responsibilities in one controller suggests low cohesion. Separating these responsibilities into smaller components or services could make the code easier to understand, test, and maintain.
 
-## Testing
+## 7 Testing
 
 The repository contains tests in each of the main project-layer directories, with the exception of `View`.
 
@@ -211,7 +211,7 @@ Because of this, the tests that cannot be run reliably and independently create 
 
 I also noticed that the `View` layer contains `DifficultyEnum.java`, which has logic associated with the application's difficulty settings. Since this logic was not covered by the existing tests, I added a test to verify that the enum clears the expected number of fields for each difficulty level.
 
-## 7. Maintenance Opportunities
+## 8. Maintenance Opportunities
 
 I identified a couple of potential improvements to the application's functionality:
 
@@ -220,7 +220,7 @@ I identified a couple of potential improvements to the application's functionali
 
 Adding these features would give users more control over their saved games and provide a more consistent save-management experience across both persistence implementations.
 
-## 8. Overall Maintainability Assessment
+## 9. Overall Maintainability Assessment
 
 The most recent commit I found was `a65fe49`, dated June 23, 2024, more than two years before this review:
 
